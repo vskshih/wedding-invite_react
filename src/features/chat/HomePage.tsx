@@ -20,7 +20,6 @@ const fieldLabels: Record<string, string> = {
 const valueLabels: Record<string, string> = {
   attending: '出席',
   declined: '不克出席',
-  tentative: '尚未確定',
   digital: '電子喜帖',
   paper: '紙本喜帖',
   none: '不需要',
@@ -171,6 +170,79 @@ export default function HomePage() {
         <div className="hero-index">01 / THE INVITATION</div>
       </section>
 
+      <section className="story-section" aria-labelledby="story-title">
+        <div className="story-heading">
+          <div>
+            <div className="eyebrow"><span /> OUR STORY</div>
+            <h2 id="story-title">一起走到<span>這一天。</span></h2>
+          </div>
+          <p>從每一個相視而笑的瞬間，到牽手走向未來，想把這份喜悅與你分享。</p>
+        </div>
+
+        <div className="story-gallery">
+          <figure className="story-photo story-photo-featured">
+            <img
+              src="/images/wedding/KING1554.jpg"
+              alt="兩人在綠意環繞的石階邊相視牽手"
+              width="1800"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span>01</span> ALWAYS BY YOUR SIDE</figcaption>
+          </figure>
+          <figure className="story-photo story-photo-adventure">
+            <img
+              src="/images/wedding/KING1711.jpg"
+              alt="兩人在草地上牽手，開心地向前奔跑"
+              width="1800"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span>02</span> A LITTLE ADVENTURE</figcaption>
+          </figure>
+          <figure className="story-photo story-photo-playful">
+            <img
+              src="/images/wedding/KING1589.jpg"
+              alt="新娘走在石階前回頭微笑，新郎在後方比出愛心"
+              width="1800"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span>03</span> JUST FOR FUN</figcaption>
+          </figure>
+          <figure className="story-photo story-photo-smiles">
+            <img
+              src="/images/wedding/KING1696.jpg"
+              alt="兩人依偎在一起，露出燦爛笑容"
+              width="1800"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span>04</span> CLOSE TO YOU</figcaption>
+          </figure>
+          <figure className="story-photo story-photo-promise">
+            <img
+              src="/images/wedding/KING1659.jpg"
+              alt="兩人伸出手展示婚戒"
+              width="1200"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span>05</span> OUR PROMISE</figcaption>
+          </figure>
+        </div>
+
+        <div className="story-footer">
+          <p><span aria-hidden="true">✳</span> 謝謝你，陪我們一起迎接這一天。</p>
+          <a className="story-link" href="#conversation">回覆出席 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
       <section className="conversation-section" id="conversation">
         <div className="section-intro">
           <div className="eyebrow"><span /> LET'S CHAT</div>
@@ -188,7 +260,7 @@ export default function HomePage() {
           <div className="chat-body" aria-live="polite">
             <div className="date-label">A LITTLE CONVERSATION</div>
             <div className="message assistant-message">
-              嗨，很高興見到你！<br />請問怎麼稱呼？也可以直接告訴我你的出席安排，我會陪你一步步完成回覆。
+              嗨，很高興見到你！<br />可以直接告訴我你的出席安排，我會陪你一步步完成回覆。
             </div>
             {messages.map((message, index) => (
               <div key={index} className={`message-group ${message.role}`}>
