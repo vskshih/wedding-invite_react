@@ -2,9 +2,10 @@ import { createTheme } from '@mui/material/styles';
 
 export default createTheme({
   palette: {
-    primary: { main: '#6f8069' },
-    text: { primary: '#343b32', secondary: '#747c70' },
-    background: { default: '#f7f5ef', paper: '#fffefa' },
+    primary: { main: '#cc684b', dark: '#ad5038', contrastText: '#26140f' },
+    success: { main: '#a5533d', light: '#cc927f', dark: '#744332' },
+    text: { primary: '#3e302b', secondary: '#795e53' },
+    background: { default: '#f9f4ef', paper: '#fffefa' },
   },
   typography: {
     fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif',

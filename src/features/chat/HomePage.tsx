@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Alert, Button, CircularProgress, TextField } from '@mui/material';
 import axios from 'axios';
 import { confirmDraft, sendMessage } from './api';
@@ -88,8 +88,16 @@ export default function HomePage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [draftStates, setDraftStates] = useState<Record<string, DraftState>>({});
+  const chatBodyRef = useRef<HTMLDivElement>(null);
   const sessionId = useRef<string | null>(null);
   const pendingDrafts = useRef(new Set<string>());
+
+  useEffect(() => {
+    const chatBody = chatBodyRef.current;
+    if (chatBody) {
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+  }, [messages]);
 
   async function handleConfirm(card: ApprovalCard) {
     if (pendingDrafts.current.has(card.draft_id) || draftStates[card.draft_id]?.status === 'confirmed' || draftStates[card.draft_id]?.status === 'processed') return;
@@ -154,7 +162,7 @@ export default function HomePage() {
           <p>人生中重要的時刻，想邀請你一起分享。<br />讓我們從一段輕鬆的對話，開始這份期待。</p>
           <a className="hero-button" href="#conversation">填寫出席回覆 <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="hero-art" aria-hidden="true">
+        {/* <div className="hero-art" aria-hidden="true">
           <div className="art-frame">
             <div className="art-sun" />
             <div className="art-flower flower-one">✳</div>
@@ -166,7 +174,7 @@ export default function HomePage() {
             <div className="art-bottom">TOGETHER IS A BEAUTIFUL PLACE TO BE</div>
           </div>
           <div className="art-tag">WITH LOVE <span>♡</span></div>
-        </div>
+        </div> */}
         <div className="hero-index">01 / THE INVITATION</div>
       </section>
 
@@ -257,7 +265,7 @@ export default function HomePage() {
             <div><strong>婚禮小管家</strong><small>WEDDING ASSISTANT</small></div>
             <span className="chat-header-heart" aria-hidden="true">♡</span>
           </div>
-          <div className="chat-body" aria-live="polite">
+          <div ref={chatBodyRef} className="chat-body" aria-live="polite">
             <div className="date-label">A LITTLE CONVERSATION</div>
             <div className="message assistant-message">
               嗨，很高興見到你！<br />可以直接告訴我你的出席安排，我會陪你一步步完成回覆。
