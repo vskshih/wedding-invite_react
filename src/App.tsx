@@ -1,6 +1,8 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -8,7 +10,7 @@ export default function App() {
           <span className="brand-mark">✳</span>
           <span>OUR WEDDING <small> / RSVP</small></span>
         </a>
-        <a className="header-link" href="#conversation">開始回覆 <span aria-hidden="true">↗</span></a>
+        <a className="header-link" href={pathname === '/' ? '#conversation' : '/#conversation'}>開始回覆 <span aria-hidden="true">↗</span></a>
       </header>
       <main>
         <Outlet />
