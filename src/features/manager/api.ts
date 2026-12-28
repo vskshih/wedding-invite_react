@@ -1,4 +1,4 @@
-import { apiClient } from '../../lib/apiClient';
+import { adminClient } from '../admin/api';
 
 export interface RsvpData {
   guest_name: string;
@@ -46,7 +46,7 @@ function isRsvpRecord(value: unknown): value is RsvpRecord {
 }
 
 export async function listRecords(offset: number, limit: number, signal: AbortSignal): Promise<RsvpRecord[]> {
-  const { data } = await apiClient.get<unknown>('/api/rsvp/records', { params: { offset, limit }, signal });
+  const { data } = await adminClient.get<unknown>('/api/rsvp/records', { params: { offset, limit }, signal });
   if (!Array.isArray(data) || !data.every(isRsvpRecord)) {
     throw new Error('後端回傳的賓客資料格式不正確。');
   }
@@ -54,7 +54,7 @@ export async function listRecords(offset: number, limit: number, signal: AbortSi
 }
 
 export async function getRecord(id: number): Promise<RsvpRecord> {
-  const { data } = await apiClient.get<unknown>(`/api/rsvp/records/${id}`);
+  const { data } = await adminClient.get<unknown>(`/api/rsvp/records/${id}`);
   if (!isRsvpRecord(data) || data.id !== id) {
     throw new Error('後端回傳的賓客資料格式不正確。');
   }
@@ -68,16 +68,16 @@ function checkResult(data: unknown, status: string, id?: number): void {
 }
 
 export async function createRecord(record: RsvpData): Promise<void> {
-  const { data } = await apiClient.post<unknown>('/api/rsvp/records', record);
+  const { data } = await adminClient.post<unknown>('/api/rsvp/records', record);
   checkResult(data, 'created');
 }
 
 export async function updateRecord(id: number, record: RsvpData): Promise<void> {
-  const { data } = await apiClient.put<unknown>(`/api/rsvp/records/${id}`, record);
+  const { data } = await adminClient.put<unknown>(`/api/rsvp/records/${id}`, record);
   checkResult(data, 'updated', id);
 }
 
 export async function deleteRecord(id: number): Promise<void> {
-  const { data } = await apiClient.delete<unknown>(`/api/rsvp/records/${id}`);
+  const { data } = await adminClient.delete<unknown>(`/api/rsvp/records/${id}`);
   checkResult(data, 'deleted', id);
 }

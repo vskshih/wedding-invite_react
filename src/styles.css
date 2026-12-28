@@ -114,6 +114,13 @@ h2 { font-size: clamp(32px, 3vw, 43px); line-height: 1.5; margin: 25px 0 20px; }
 .MuiButton-root.MuiButton-containedPrimary:hover { color: #fff; }
 .closing { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 42px 20px; color: #997f74; font-size: 9px; letter-spacing: .16em; }.closing span:last-child { font-size: 20px; }
 .site-footer { display: flex; justify-content: space-between; border-top: 1px solid #eadbd2; padding: 24px 7%; color: #997f74; font-size: 10px; letter-spacing: .1em; }
+.admin-login-section { min-height: 70vh; display: grid; place-items: center; padding: 70px 6%; background: #faf4ef; }
+.admin-login-card { display: flex; flex-direction: column; gap: 18px; width: min(100%, 420px); padding: 36px; border: 1px solid #eadbd2; background: #fffefa; box-shadow: 0 16px 50px #70463812; }
+.admin-login-card h1 { margin: 0; font-size: 32px; }
+.admin-login-card p { margin: 0; color: #795e53; font-size: 13px; }
+.admin-state { min-height: 50vh; display: flex; align-items: center; justify-content: center; gap: 12px; color: #795e53; }
+.admin-state-error { flex-direction: column; padding: 24px; }
+.admin-toolbar { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 11%; color: #795e53; background: #faf4ef; font-size: 13px; }
 .manager-section { min-height: 70vh; padding: 76px 11% 90px; background: #faf4ef; }
 .manager-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .manager-heading h1 { margin: 18px 0 8px; font-size: clamp(32px, 3.5vw, 46px); }
